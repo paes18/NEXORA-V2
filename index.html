@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXORA — Team Project Management</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== VIEW 1: PRIVATE ACCESS GATE ========== -->
+  <div id="gateView" class="view gate-body">
+    <div class="gate-card">
+      <div class="logo">NEXORA</div>
+      <h1>Akses Privat Diperlukan</h1>
+      <p>Masukkan <strong>kode akses tim</strong> yang diberikan admin untuk melanjutkan.</p>
+      <form id="gateForm" class="login-form">
+        <label for="gateKey">Kode Akses</label>
+        <input type="password" id="gateKey" placeholder="Masukkan kode akses" required />
+        <button type="submit">Lanjutkan</button>
+        <p id="gateError" class="error-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== VIEW 2: LOGIN ========== -->
+  <div id="loginView" class="view login-body" style="display:none;">
+    <div class="login-card">
+      <div class="logo">NEXORA</div>
+      <p class="tagline">Team Project Management Platform</p>
+
+      <form id="loginForm" class="login-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@gmail.com" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+
+        <button type="submit">Masuk</button>
+        <p id="loginError" class="error-msg"></p>
+      </form>
+      <p class="muted small">Akses terbatas hanya untuk anggota tim terdaftar.</p>
+    </div>
+  </div>
+
+  <!-- ========== VIEW 3: DASHBOARD ========== -->
+  <div id="dashboardView" class="view" style="display:none;">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="logo sidebar-logo">NEXORA</div>
+        <nav class="nav">
+          <a href="#" class="nav-item active">Overview</a>
+          <a href="#" class="nav-item">Projects</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">?</div>
+            <div>
+              <div class="user-name" id="userName">-</div>
+              <div class="user-email" id="userEmail">-</div>
+            </div>
+          </div>
+          <button id="logoutBtn" class="btn-secondary btn-block">Keluar</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h1>Dashboard</h1>
+          <p class="muted">Ringkasan aktivitas dan proyek tim Anda.</p>
+        </header>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Proyek Berjalan</h2>
+          </div>
+          <div id="projectsList" class="projects-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Aktivitas Tim Terbaru</h2>
+          </div>
+          <ul id="activityList" class="activity-list"></ul>
+        </section>
+
+        <p class="muted small footnote">
+          Data disimpan lokal di browser ini (localStorage). Untuk reset semua data ke kondisi awal,
+          klik <a href="#" id="resetDataLink">di sini</a>.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-card">
+      <h3>Upload File Project</h3>
+      <p class="muted" id="uploadModalProjectName"></p>
+      <input type="file" id="fileInput" multiple />
+      <p class="muted small">Catatan: total ukuran file terbatas oleh kapasitas localStorage browser (± beberapa MB).</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelUploadBtn">Batal</button>
+        <button class="btn-primary" id="confirmUploadBtn">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Library eksternal (butuh koneksi internet saat pertama kali load) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
